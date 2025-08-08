@@ -30,25 +30,31 @@ ALTER USER authenticator WITH PASSWORD 'new_password';
 
 # Redeploy apps with new secrets
 
-'refresh secrets' means run `fly secret set` for he secrets:
+Rest the secrets for the variables listed below in each fly app (`fly secret set`):
  
 - fly-auth
-  - refresh secrets: GOTRUE_JWT_SECRET
+  - GOTRUE_JWT_SECRET
 - fly-studio
-  - refresh secrets: SUPABASE_ADMIN_PASSWORD SERVICE_ROLE_KEY JWT_SECRET
+  - SUPABASE_ADMIN_PASSWORD
+  - SERVICE_ROLE_KEY 
+  - JWT_SECRET
 - fly-rest
-   - refresh secrets: PGRST_DB_URI PGRST_JWT_SECRET
+   - PGRST_DB_URI
+   - PGRST_JWT_SECRET
 - fly-kong
-   - refresh secrets: SUPABASE_SERVICE_KEY SUPABASE_ANON_KEY
+   - SUPABASE_SERVICE_KEY
+   - SUPABASE_ANON_KEY
 - simt-scheduler
-   - fly -c simt_scheduler/fly.toml secrets set SUPABASE_ANON_KEY=<new anon key>
-   - fly -c simt_scheduler/fly.toml secrets set FLOWS_ROLE_KEY=<flows role jwt>
+   - SUPABASE_ANON_KEY
+   - FLOWS_ROLE_KEY
 
 # Mediators
 
 Edit the emlite.env and edit SUPABASE_ANON_KEY and SUPABASE_ACCESS_KEY (flows role key).
 
 # Misc others
+
+Depending on what passwords are changed you may also need to edit these:
 
 - Dbeaver connection
 - .pgpass
